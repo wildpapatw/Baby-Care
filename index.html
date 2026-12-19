@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BabyCare">
+  <meta name="theme-color" content="#3d7bfd">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <title>BabyCare 育兒幫手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 未設定 Supabase 時顯示的教學畫面 -->
+  <div id="setup-screen" class="setup-screen" hidden>
+    <div class="setup-card">
+      <div class="setup-logo">🍼</div>
+      <h1>BabyCare 育兒幫手</h1>
+      <p class="setup-sub">餵奶・換尿布・記錄寶寶成長，全家即時同步</p>
+      <ol class="setup-steps">
+        <li>到 <a href="https://supabase.com" target="_blank" rel="noopener">supabase.com</a> 註冊（免費），建立一個新專案</li>
+        <li>打開 <code>supabase/setup.sql</code>，到專案的 <b>SQL Editor</b> 貼上並執行</li>
+        <li>到 <b>Project Settings → API</b> 複製 URL 和 anon key</li>
+        <li>把它們貼進 <code>config.js</code>，重新整理這頁</li>
+      </ol>
+      <p class="setup-hint">詳細步驟請見 README.md</p>
+    </div>
+  </div>
+
+  <!-- 主 App -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="logo">🍼</span>
+        <span class="app-name">BabyCare</span>
+      </div>
+      <button id="sync-status" class="sync-chip" title="點手動同步">
+        <span class="dot"></span><span id="sync-text">同步中</span>
+      </button>
+    </header>
+
+    <main id="view" class="view"></main>
+
+    <nav class="tabbar">
+      <button class="tab" data-tab="today">
+        <span class="tab-icon">📋</span><span>今天</span>
+      </button>
+      <button class="tab" data-tab="stats">
+        <span class="tab-icon">📊</span><span>統計</span>
+      </button>
+      <button class="tab" data-tab="baby">
+        <span class="tab-icon">👶</span><span>寶寶</span>
+      </button>
+      <button class="tab" data-tab="settings">
+        <span class="tab-icon">⚙️</span><span>設定</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
